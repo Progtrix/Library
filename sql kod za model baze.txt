@@ -1,0 +1,76 @@
+drop database if exists biblioteka;
+create database biblioteka;
+use biblioteka;
+
+set default_storage_engine = innodb;
+
+create table korisnik(
+    id int auto_increment primary key,
+    ime varchar(100) not null, 
+    prezime varchar(100) not null,
+    email varchar(100) unique,
+    telefon varchar(100)
+);
+
+create table autor(
+    id int auto_increment primary key,
+    ime varchar(100) not null,
+    prezime varchar(100) not null
+);
+
+create table zanr(
+    id int auto_increment primary key,
+    naziv varchar(100) not null unique
+);
+
+create table izdavac(
+    id int auto_increment primary key,
+    naziv varchar(100) not null unique
+);
+
+create table knjiga(
+    id int auto_increment primary key,
+    naziv varchar(100) not null,
+    godina int,
+    ukupno int not null,
+    dostupno int not null,
+    izdavacID int,
+    foreign key (izdavacID) references izdavac(id)
+);
+
+create table knjigaAutor(
+    knjigaID int,
+    autorID int,
+    primary key (knjigaID, autorID),
+    foreign key (knjigaID) references knjiga(id),
+    foreign key (autorID) references autor(id)
+);
+
+create table knjigaZanr(
+    knjigaID int,
+    zanrID int,
+    primary key (knjigaID, zanrID),
+    foreign key (knjigaID) references knjiga(id),
+    foreign key (zanrID) references zanr(id)
+);
+
+create table zajam(
+    id int auto_increment primary key,
+    korisnikID int not null,
+    knjigaID int not null,
+    datumUzimanja date not null,
+    rokVracanja date not null,
+    datumVracanja date,
+    foreign key (korisnikID) references korisnik(id),
+    foreign key (knjigaID) references knjiga(id)
+);
+
+create table nalog(
+    id int auto_increment primary key,
+    username varchar(100) not null unique,
+    password varchar(100) not null,
+    role enum('admin','user', 'menadzer') default 'user',
+    napravljen timestamp default current_timestamp,
+    korisnikID int,
+    foreign key (korisnikID) references korisnik(id)
+);

@@ -1,0 +1,99 @@
+set sql_safe_updates = 0;
+delete from zajam;
+delete from knjigaAutor;
+delete from knjigaZanr;
+delete from nalog;
+delete from korisnik;
+delete from knjiga;
+delete from autor;
+delete from zanr;
+delete from izdavac;
+set sql_safe_updates = 1;
+
+alter table zajam auto_increment = 1;
+alter table knjigaAutor auto_increment = 1;
+alter table nalog auto_increment = 1;
+alter table korisnik auto_increment = 1;
+alter table knjiga auto_increment = 1;
+alter table autor auto_increment = 1;
+alter table zanr auto_increment = 1;
+alter table izdavac auto_increment = 1;
+
+select * from korisnik
+select * from nalog
+
+
+
+insert into korisnik (ime, prezime, email, telefon) values
+('Admin', 'Adminovic', 'admin@biblioteka.com', '381601234567');
+
+insert into nalog (username, password, role, korisnikID) values
+('admin', 'admin', 'admin', 1);
+
+insert into korisnik (ime, prezime, email, telefon) values
+('Student', 'Studentovic', 'student@biblioteka.com', '381607654321');
+
+insert into nalog (username, password, role, korisnikID) values
+('student', 'student', 'user', 2);
+
+insert into autor (ime, prezime) values
+('Ivo', 'Andric'),
+('Mesa', 'Selimovic'),
+('Danilo', 'Kis'),
+('Jovan', 'Jovanovic Zmaj'),
+('Branko', 'Copic'),
+('Borislav', 'Pekic'),
+('George', 'Orwell'),
+('Gabriel Garcia', 'Marquez'),
+('Paulo', 'Coelho'),
+('Fyodor', 'Dostoevsky'),
+('Leo', 'Tolstoy'),
+('Harper', 'Lee'),
+('J.R.R.', 'Tolkien'),
+('Mark', 'Twain'),
+('Jane', 'Austen'),
+('Emily', 'Bronte');
+
+
+insert into izdavac (naziv) values
+('Laguna'),
+('Vulkan'),
+('Dereta');
+
+
+insert into knjiga (naziv, godina, ukupno, dostupno, izdavacID) values
+('Na Drini cuprija', 1945, 5, 3, 1),
+('Tvrdjava', 1970, 4, 2, 2),
+('Basta pepeo', 1965, 3, 1, 3),
+('Plavi cuperak', 1956, 6, 4, 1),
+('Orlovi rano lete', 1957, 5, 5, 2),
+('Besnilo', 1983, 2, 1, 3),
+('1984', 1949, 5, 3, 1),
+('Sto godina samoce', 1967, 4, 2, 2),
+('Alhemicar', 1988, 6, 4, 3),
+('Zlocin i kazna', 1866, 3, 1, 1),
+('Rat i mir', 1869, 2, 1, 2),
+('Ubiti pticu rugalicu', 1960, 5, 5, 3),
+('Gospodar prstenova', 1954, 4, 2, 1),
+('Avanture Haklberi Fina', 1884, 3, 2, 2),
+('Gordost i predrasuda', 1813, 4, 3, 3),
+('Orkanski visovi', 1847, 2, 1, 1);
+
+
+insert into knjigaAutor (knjigaID, autorID) values
+(1, 1),
+(2, 2),
+(3, 3),
+(4, 4),
+(5, 5),
+(6, 6),
+(7, 7),
+(8, 8),
+(9, 9),
+(10, 10),
+(11, 11),
+(12, 12),
+(13, 13),
+(14, 14),
+(15, 15),
+(16, 16);

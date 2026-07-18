@@ -1,0 +1,5 @@
+[2026-07-18 21:03:53] Admin Adminovic (admin) - Dodat korisnik: test testovic (username: testovic test, rola: user)
+[2026-07-18 23:36:30] Admin Adminovic (admin) - Dodat korisnik: jedan jedan (username: jedan, rola: admin)
+[2026-07-18 23:37:08] Admin Adminovic (admin) - Dodata knjiga: Knjiga (ID 18, primeraka: 11)
+[2026-07-18 23:37:33] Admin Adminovic (admin) - Dodat autor: Test Test (ID 17)
+[2026-07-18 23:37:44] Admin Adminovic (admin) - Vraćena knjiga za zajam ID 1 (knjiga ID 7)
